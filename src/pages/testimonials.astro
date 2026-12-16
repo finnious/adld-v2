@@ -1,0 +1,45 @@
+---
+/** v2 Reviews page: every testimonial on the current site, word for word. */
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/v2/CtaBand.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { byUrl } from '../lib/wp';
+import { testimonials } from '../data/testimonials';
+import { site } from '../data/site';
+const page = byUrl.get('/testimonials/')!;
+const [lead, ...rest] = testimonials;
+---
+
+<Base title={page.seoTitle} description={page.description}>
+  <section class="bg-cedar-800 py-14 text-white sm:py-20">
+    <div class="container-x">
+      <h1 class="font-display text-5xl font-black text-white sm:text-7xl" style="font-stretch:75%">Reviews</h1>
+      <figure class="mt-10 max-w-4xl">
+        <blockquote class="font-display text-2xl leading-snug font-bold text-white sm:text-[32px]" style="font-stretch:90%">“{lead.text}”</blockquote>
+        <figcaption class="mt-5 text-lg text-white/70">{lead.name}</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <div class="columns-1 gap-6 md:columns-2 lg:columns-3">
+        {
+          rest.map((r) => (
+            <figure class="mb-6 break-inside-avoid border-l-4 border-leaf-500 bg-stone-50 p-7">
+              <blockquote class="leading-relaxed text-ink/85">“{r.text}”</blockquote>
+              <figcaption class="mt-4 font-display text-lg font-extrabold">
+                {r.name}
+                {r.source && <span class="block font-sans text-sm font-normal text-ink/55">{r.source}</span>}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <div class="mt-10 flex flex-wrap items-center gap-6">
+        <a href={site.googleReviewLink} target="_blank" rel="noopener" class="btn-leaf">Leave us a Google review</a>
+        <div class="max-w-xl flex-1"><Placeholder note="Add the live Google rating and review count (needs Google Business Profile access). None is shown because the current site doesn't state one." /></div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

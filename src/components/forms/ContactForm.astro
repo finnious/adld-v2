@@ -1,0 +1,83 @@
+---
+/**
+ * /contact/ page form. Same fields and options as Formidable form #2 "Contact Us for a Free* Estimate".
+ * The WordPress version used a captcha; this one uses a hidden spam-trap field instead.
+ */
+import FormShell from './FormShell.astro';
+const id = 'contact-form';
+const ownership = [
+  'I own this property.',
+  'I rent this property.',
+  'I am the buyer in a real estate transaction.',
+  'I am the seller in a real estate transaction.',
+  'I am a real estate agent representing a buyer.',
+];
+const problems = ['I need a drainage estimate', 'I need a landscaping estimate', 'I need a drainage inspection', 'I am not sure what I need'];
+const heard = [
+  'Search Engine (Google, Bing, Yahoo)',
+  'Personal Reference/ Friend',
+  'Phone Book',
+  'Sign Advertisement (at job site or on a truck)',
+  'Email Promotion',
+  'Mail Promotion',
+  "Reference Sites (Angie's List, BBB, Cityof.com)",
+];
+---
+
+<FormShell id={id} formName="Contact Us for a Free* Estimate" thanks="Your responses were successfully submitted. Thank you! We will be in contact with you soon!" class="grid gap-4">
+  <div>
+    <label class="adld-label" for={`${id}-name`}>Name:</label>
+    <input class="adld-field" id={`${id}-name`} name="full_name" required autocomplete="name" />
+  </div>
+  <div>
+    <label class="adld-label" for={`${id}-address`}>Address of Property:</label>
+    <textarea class="adld-field" id={`${id}-address`} name="address" rows="2" autocomplete="street-address"></textarea>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label class="adld-label" for={`${id}-phone`}>Phone Number:</label>
+      <input class="adld-field" id={`${id}-phone`} name="phone" type="tel" required autocomplete="tel" />
+    </div>
+    <div>
+      <label class="adld-label" for={`${id}-email`}>Email Address:</label>
+      <input class="adld-field" id={`${id}-email`} name="email" type="email" required autocomplete="email" />
+    </div>
+  </div>
+  <fieldset>
+    <legend class="adld-label">Ownership Status:</legend>
+    <div class="grid gap-1.5">
+      {
+        ownership.map((o) => (
+          <label class="flex items-start gap-2 text-sm text-ink">
+            <input type="checkbox" name="ownership" value={o} class="mt-0.5 size-4 accent-leaf-500" />
+            {o}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div>
+    <label class="adld-label" for={`${id}-problem`}>Problem or Issue:</label>
+    <select class="adld-field" id={`${id}-problem`} name="service">
+      {problems.map((p, i) => <option selected={i === 0}>{p}</option>)}
+    </select>
+  </div>
+  <div>
+    <label class="adld-label" for={`${id}-details`}>Details:</label>
+    <textarea class="adld-field" id={`${id}-details`} name="message" rows="4"></textarea>
+  </div>
+  <fieldset>
+    <legend class="adld-label">How did you hear about us?</legend>
+    <div class="grid gap-1.5 sm:grid-cols-2">
+      {
+        heard.map((h) => (
+          <label class="flex items-start gap-2 text-sm text-ink">
+            <input type="checkbox" name="heard_about" value={h} class="mt-0.5 size-4 accent-leaf-500" />
+            {h}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div><button type="submit" class="btn-flame">Submit for a Free Estimate &gt;&gt;</button></div>
+</FormShell>

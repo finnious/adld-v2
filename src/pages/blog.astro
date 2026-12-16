@@ -1,0 +1,52 @@
+---
+/** v2 blog index: every post, newest first. */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/v2/CtaBand.astro';
+import { byUrl, posts, fmtDate } from '../lib/wp';
+import { firstImage } from '../lib/v2';
+import { img } from '../data/images';
+import Strata from '../components/v2/Strata.astro';
+const page = byUrl.get('/blog/')!;
+const items = posts.map((p) => ({ ...p, image: p.thumb ?? firstImage(p) }));
+const [first, ...rest] = items;
+---
+
+<Base title={page.seoTitle} description={page.description}>
+  <section class="bg-cedar-800 py-12 text-white sm:py-16">
+    <div class="container-x">
+      <h1 class="font-display text-5xl font-black text-white sm:text-7xl" style="font-stretch:75%">Blog</h1>
+      <p class="mt-4 max-w-2xl text-lg text-white/80">Drainage, retaining walls and landscaping in Austin, plus recent projects.</p>
+    </div>
+  </section>
+  <section class="py-14 sm:py-16">
+    <div class="container-x">
+      <a href={first.url} class="group grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+        {first.image && <Image src={img(first.image)} alt="" widths={[700, 1200]} sizes="(min-width: 1024px) 660px, 100vw" class="aspect-[16/10] w-full rounded-xl object-cover" />}
+        <div>
+          <p class="text-ink/55">{fmtDate(first.date)}</p>
+          <h2 class="mt-2 font-display text-4xl leading-tight font-extrabold group-hover:text-leaf-600" style="font-stretch:82%">{first.title}</h2>
+          <p class="mt-4 text-lg leading-relaxed text-ink/75">{first.summary}</p>
+        </div>
+      </a>
+      <ul class="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          rest.map((p) => (
+            <li>
+              <a href={p.url} class="group block">
+                {p.image ? (
+                  <Image src={img(p.image)} alt="" widths={[400, 700]} sizes="(min-width: 1024px) 360px, 50vw" class="aspect-[16/10] w-full rounded-lg object-cover" />
+                ) : (
+                  <div class="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-lg bg-cedar-800 p-5"><span class="font-display text-lg font-extrabold text-leaf-200">{p.categories[0] ?? 'From the blog'}</span><Strata class="absolute inset-x-0 bottom-0" /></div>
+                )}
+                <p class="mt-4 text-sm text-ink/55">{fmtDate(p.date)}</p>
+                <h2 class="mt-1 font-display text-xl leading-tight font-extrabold group-hover:text-leaf-600">{p.title}</h2>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

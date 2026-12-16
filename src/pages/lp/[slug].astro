@@ -1,0 +1,231 @@
+---
+/**
+ * Paid-traffic landing page, one per entry in src/data/landing-pages.ts.
+ * No site navigation (logo + click-to-call only), form above the fold with the service pre-selected,
+ * proof, process, service FAQ, the service's own photos, a repeat form, and a sticky mobile call bar.
+ * Always noindex. Ad attribution (UTM / click IDs) is captured in Base.astro and sent with each lead.
+ */
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import EstimateForm from '../../components/forms/EstimateForm.astro';
+import MobileBar from '../../components/MobileBar.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { img } from '../../data/images';
+import { site } from '../../data/site';
+import { general } from '../../data/faq';
+import { testimonialsFor } from '../../data/testimonials';
+import { landings, offerNote, groupLabel, type Landing } from '../../data/landing-pages';
+import award from '../../assets/uploads/2020/01/image1579751122102.jpg';
+import bbb from '../../assets/uploads/2018/05/blue-seal-96-50-austin-drainage-and-landscape-development-90005432.png';
+import logo from '../../assets/uploads/2018/04/ADLD-logo.png';
+
+export function getStaticPaths() {
+  return landings.map((lp) => ({ params: { slug: lp.slug }, props: { lp } }));
+}
+const { lp } = Astro.props as { lp: Landing };
+const hero = await getImage({ src: img(lp.hero), width: 1920, format: 'webp' });
+const faq = [...lp.faq, ...general.filter((g) => !lp.faq.some((f) => f.q === g.q))].slice(0, 6);
+const reviews = testimonialsFor(lp.testimonialTags, 3);
+// Home page "Our process", word for word
+const process = [
+  { title: 'Free Consultation', text: 'Our design experts will work with you to discover exactly what you’re looking for in your outdoor remodel and will measure your current space to ensure every piece is a perfect fit.' },
+  { title: 'Design', text: 'We’ll then thoughtfully craft a personalized design for your approval so you can see exactly how your space will transform.' },
+  { title: 'Installation', text: 'Next, we’ll bring your vision to life through professional installation using premium materials, all backed by our industry-leading warranties.' },
+];
+const years = new Date().getFullYear() - site.founded;
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base title={lp.title} description={lp.sub} landing ogImage={hero.src}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- Hero + form above the fold -->
+  <section class="relative isolate overflow-hidden bg-cedar-900">
+    <div class="absolute inset-0 -z-10 bg-cover bg-center" style={`background-image:url(${hero.src})`}></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-cedar-900 via-cedar-900/90 to-cedar-900/55"></div>
+    <div class="container-x grid items-start gap-8 py-8 sm:py-14 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+      <div class="text-white lg:pt-6">
+        <p class="text-[15px] font-semibold text-leaf-200">{groupLabel[lp.group]} in Austin since {site.founded}</p>
+        <h1 class="mt-3 font-display text-[38px] leading-[1.0] font-black text-white sm:text-[56px]" style="font-stretch:78%">
+          {lp.headline} {lp.highlight}
+        </h1>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:mt-5 sm:text-lg">{lp.sub}</p>
+        <ul class="mt-6 hidden max-w-xl gap-2.5 sm:grid sm:grid-cols-2">
+          {
+            lp.bullets.map((b) => (
+              <li class="flex items-center gap-2.5 font-semibold">
+                <span class="grid size-6 shrink-0 place-items-center rounded-full bg-flame text-xs" aria-hidden="true">
+                  ✓
+                </span>
+                {b}
+              </li>
+            ))
+          }
+        </ul>
+        <a href={site.phoneHref} class="mt-7 hidden items-center gap-3 text-lg font-semibold sm:inline-flex" data-track="call">
+          Prefer to talk?
+          <span class="underline decoration-flame decoration-2 underline-offset-4">{site.phoneDisplay}</span>
+          <span class="text-sm font-normal text-white/70">Monday to Friday, 8 to 5</span>
+        </a>
+      </div>
+      <div id="estimate" class="scroll-mt-24 rounded-xl bg-white p-5 shadow-2xl ring-1 ring-black/5 sm:p-7">
+        <h2 class="font-display text-3xl font-extrabold text-ink">Get your free estimate</h2>
+        <p class="mt-1 mb-4 text-sm text-ink/65">Tell us about the property and we’ll be in touch.</p>
+        <EstimateForm id={`lp-${lp.slug}-top`} variant="lp" service={lp.service} submitLabel="Get My Free Estimate" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof strip -->
+  <section class="border-b border-black/5 bg-white">
+    <div class="container-x flex flex-wrap items-center justify-center gap-x-10 gap-y-4 py-5 text-center">
+      <div>
+        <p class="font-display text-4xl font-black text-leaf-600" style="font-stretch:80%">{site.founded}</p>
+        <p class="text-sm text-ink/60">Founded, {years}+ years ago</p>
+      </div>
+      <div class="flex items-center gap-3 text-left">
+        <Image src={award} alt="2020 Austin Award — Drainage Contractors" width={56} class="h-14 w-auto" />
+        <p class="text-sm leading-tight font-semibold text-ink">2020 Austin Award<br /><span class="font-normal text-ink/65">Drainage Contractors category</span></p>
+      </div>
+      <a href={site.bbbLink} target="_blank" rel="noopener"><Image src={bbb} alt="BBB Accredited Business" width={96} /></a>
+      <div class="text-sm font-semibold text-ink">Free estimates<br /><span class="font-normal text-ink/65">Residential & commercial</span></div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="bg-white py-14">
+    <div class="container-x">
+      <div class="grid gap-5 md:grid-cols-3">
+        {
+          lp.points.map((p) => (
+            <div class="border-t-4 border-leaf-500 bg-stone-50 p-7">
+              <h2 class="font-display text-2xl font-extrabold text-ink">{p.title}</h2>
+              <p class="mt-2 leading-relaxed text-ink/75">{p.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-8"><Placeholder note={offerNote} /></div>
+    </div>
+  </section>
+
+  <!-- Gallery: this service's own photos -->
+  <section class="bg-stone-100 py-14">
+    <div class="container-x">
+      <h2 class="font-display text-4xl font-extrabold" style="font-stretch:82%">Our {lp.service.toLowerCase()} work</h2>
+      <div class="lp-gallery mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">
+        {
+          lp.gallery.map((g) => {
+            const im = img(g);
+            return (
+              <button type="button" class="group relative aspect-[4/3] overflow-hidden bg-mist" data-full={im.src} aria-label={`View larger photo: ${lp.service}`}>
+                <Image src={im} alt={`${lp.service} — ${site.name}`} widths={[400, 800]} sizes="(min-width: 768px) 33vw, 50vw" class="size-full object-cover transition duration-500 group-hover:scale-105" />
+              </button>
+            );
+          })
+        }
+      </div>
+      <dialog class="lp-lightbox m-auto max-h-[92vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-black/85">
+        <form method="dialog" class="relative">
+          <img class="max-h-[85vh] max-w-[94vw] object-contain" alt="" />
+          <button class="absolute -top-3 -right-3 grid size-10 place-items-center rounded-full bg-white text-xl font-bold text-ink" aria-label="Close">×</button>
+        </form>
+      </dialog>
+      {lp.needs && <div class="mt-8 grid gap-4 md:grid-cols-2">{lp.needs.map((n) => <Placeholder note={n} />)}</div>}
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-white py-14">
+    <div class="container-x">
+      <h2 class="font-display text-4xl font-extrabold" style="font-stretch:82%">How it works</h2>
+      <ol class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          process.map((p, i) => (
+            <li class="relative rounded-xl bg-cedar-800 p-7 text-white">
+              <span class="grid size-11 place-items-center rounded-full bg-white text-lg font-extrabold text-leaf-600">{i + 1}</span>
+              <h3 class="mt-4 text-xl font-bold text-white">{p.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-white/90">{p.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-6">
+        <Placeholder note="Step 3 promises “industry-leading warranties” (home page wording). What are the warranty terms by service? Stating them plainly here would help conversions." />
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-stone-100 py-14">
+    <div class="container-x">
+      <h2 class="font-display text-4xl font-extrabold" style="font-stretch:82%">What customers say</h2>
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        {
+          reviews.map((r) => (
+            <figure class="flex flex-col bg-white p-7 ring-1 ring-black/5">
+              <blockquote class="flex-1 leading-relaxed text-ink/75">“{r.text}”</blockquote>
+              <figcaption class="mt-5 font-bold text-ink">
+                {r.name}
+                {r.source && <span class="block font-sans text-sm font-normal text-ink/55">{r.source}</span>}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <div class="mt-6">
+        <Placeholder note="Connect Google reviews (live star rating + review count). The current site has no rating or review count we can quote, so none is shown." />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + repeat form -->
+  <section class="bg-white py-14">
+    <div class="container-x grid items-start gap-12 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h2 class="font-display text-4xl font-extrabold" style="font-stretch:82%">Questions</h2>
+        <div class="mt-6 divide-y divide-black/10 border-y border-black/10">
+          {
+            faq.map((f, i) => (
+              <details class="group py-4" open={i === 0}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span class="grid size-8 shrink-0 place-items-center rounded-full bg-leaf-50 text-leaf-600 transition group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-3 leading-relaxed text-ink/75">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+      <div class="bg-stone-100 p-5 ring-1 ring-black/5 sm:p-7 lg:sticky lg:top-24">
+        <h2 class="font-display text-3xl font-extrabold">Ready when you are</h2>
+        <p class="mt-1 mb-4 text-sm text-ink/65">
+          Free estimate — or call <a href={site.phoneHref} class="font-semibold text-leaf-600" data-track="call">{site.phoneDisplay}</a>.
+        </p>
+        <EstimateForm id={`lp-${lp.slug}-bottom`} variant="lp" service={lp.service} submitLabel="Get My Free Estimate" />
+      </div>
+    </div>
+  </section>
+
+
+  <MobileBar slot="after" estimateHref="#estimate" />
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.lp-gallery').forEach((grid) => {
+    const dialog = grid.parentElement!.querySelector<HTMLDialogElement>('.lp-lightbox')!;
+    const image = dialog.querySelector('img')!;
+    grid.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-full]');
+      if (!b) return;
+      image.src = b.dataset.full!;
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  });
+</script>

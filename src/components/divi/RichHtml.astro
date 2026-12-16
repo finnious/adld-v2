@@ -1,0 +1,48 @@
+---
+/**
+ * Renders HTML copied from WordPress. Every <img> pointing at wp-content/uploads is swapped for an
+ * optimized astro:assets version (webp + 2x srcset); links to full-size uploads point at an optimized copy.
+ */
+import { getImage } from 'astro:assets';
+import { img } from '../../data/images';
+
+interface Props {
+  html: string;
+  class?: string;
+  id?: string;
+}
+const { html, class: cls, id } = Astro.props;
+
+async function optimize(src: string, width?: number) {
+  const meta = img(src);
+  const w = Math.min(width || meta.width, meta.width, 1400);
+  const one = await getImage({ src: meta, width: w, format: 'webp' });
+  const two = meta.width >= w * 2 ? await getImage({ src: meta, width: w * 2, format: 'webp' }) : null;
+  return { src: one.src, srcset: two ? `${one.src} 1x, ${two.src} 2x` : '', w, h: Math.round((meta.height / meta.width) * w) };
+}
+
+let out = html;
+// <img ... src="/wp-content/uploads/...">
+const imgs = [...out.matchAll(/<img\b[^>]*>/gi)];
+for (const m of imgs) {
+  const tag = m[0];
+  const src = tag.match(/\ssrc=["']\/wp-content\/uploads\/([^"']+)["']/i)?.[1];
+  if (!src) continue;
+  const width = Number(tag.match(/\swidth=["']?(\d+)/i)?.[1]) || undefined;
+  const o = await optimize(decodeURIComponent(src), width);
+  let t = tag
+    .replace(/\ssrc=["'][^"']*["']/i, ` src="${o.src}"`)
+    .replace(/\s(width|height)=["']?\d+["']?/gi, '');
+  t = t.replace(/<img/i, `<img width="${o.w}" height="${o.h}" loading="lazy" decoding="async"${o.srcset ? ` srcset="${o.srcset}"` : ''}`);
+  out = out.replace(tag, t);
+}
+// <a href="/wp-content/uploads/...jpg"> -> optimized full-size copy
+const links = [...out.matchAll(/href=["']\/wp-content\/uploads\/([^"']+\.(?:jpe?g|png|webp))["']/gi)];
+for (const m of links) {
+  const meta = img(decodeURIComponent(m[1]));
+  const full = await getImage({ src: meta, width: Math.min(meta.width, 1920), format: 'webp' });
+  out = out.replace(m[0], `href="${full.src}"`);
+}
+---
+
+<div class={cls} id={id || undefined} set:html={out} />

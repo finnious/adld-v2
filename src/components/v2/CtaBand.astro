@@ -1,0 +1,21 @@
+---
+import { site } from '../../data/site';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const { title = 'Water where it shouldn’t be?', text = 'We’ll come out, look at the property, and recommend what will fix it. Estimates are free.' } = Astro.props;
+---
+
+<section class="bg-cedar-800 py-16 text-white">
+  <div class="container-x flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-3xl font-extrabold text-white sm:text-[42px] sm:leading-[1.05]">{title}</h2>
+      <p class="mt-3 text-lg text-white/75">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/contact/" class="btn-flame">Request a free estimate</a>
+      <a href={site.phoneHref} class="btn-ghost" data-track="call">Call {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

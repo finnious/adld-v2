@@ -1,0 +1,32 @@
+---
+import { testimonialsFor } from '../../data/testimonials';
+interface Props {
+  tags: string[];
+  n?: number;
+  title?: string;
+}
+const { tags, n = 3, title = 'What customers say' } = Astro.props;
+const list = testimonialsFor(tags, n);
+---
+
+<section class="bg-stone-100 py-16 sm:py-20">
+  <div class="container-x">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="font-display text-3xl font-extrabold sm:text-4xl">{title}</h2>
+      <a href="/testimonials/" class="font-semibold text-leaf-600 underline underline-offset-4">Read all reviews</a>
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        list.map((r) => (
+          <figure class="flex flex-col border-l-4 border-leaf-500 bg-white p-7">
+            <blockquote class="flex-1 text-[16px] leading-relaxed text-ink/80">“{r.text}”</blockquote>
+            <figcaption class="mt-5 font-display text-lg font-extrabold">
+              {r.name}
+              {r.source && <span class="block font-sans text-sm font-normal text-ink/55">{r.source}</span>}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

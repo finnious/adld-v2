@@ -1,0 +1,83 @@
+---
+/** v2 About page. Copy is the About Us page's own text; people and photos from the site. */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Reviews from '../components/v2/Reviews.astro';
+import CtaBand from '../components/v2/CtaBand.astro';
+import { byUrl } from '../lib/wp';
+import { img } from '../data/images';
+import retreat from '../assets/uploads/2019/06/Team-Retreat-2019-1.jpg';
+import award from '../assets/uploads/2020/01/image1579751122102.jpg';
+import bbb from '../assets/uploads/2018/05/blue-seal-96-50-austin-drainage-and-landscape-development-90005432.png';
+import { site } from '../data/site';
+
+const page = byUrl.get('/about-us/')!;
+const people = [
+  { name: 'Kyle Bryant', img: '2018/10/kyle-featured.jpg' },
+  { name: 'Amber Bryant', img: '2018/10/amber-featured.jpg' },
+  { name: 'Chris Aguilar', img: '2018/10/chris-featured.jpg', href: '/chris-aguilar/' },
+  { name: 'Justin Adcock', img: '2018/10/justin-featured.jpg', href: '/justin-adcock/' },
+];
+---
+
+<Base title={page.seoTitle} description={page.description}>
+  <section class="bg-cedar-800 text-white">
+    <div class="container-x py-12 sm:py-16">
+      <h1 class="max-w-4xl font-display text-[42px] leading-[0.98] font-black text-white sm:text-6xl lg:text-[72px]" style="font-stretch:75%">
+        Founded in 1984. Still Austin’s drainage company.
+      </h1>
+    </div>
+    <Image src={retreat} alt="The Austin Drainage + Landscape Development team on a 2019 team outing" widths={[800, 1400, 2000]} sizes="100vw" class="aspect-[21/9] w-full object-cover object-[center_20%]" loading="eager" />
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+      <div class="wp-content">
+        <p class="lead">
+          Austin Drainage Landscape Development was founded in 1984 and has become Austin’s premier drainage company. ADLD specializes in creating custom drainage solutions and landscape designs for each customer. We strive to provide comprehensive recommendations that address your issues, concerns and desires, without compromising the drainage on your property.
+        </p>
+        <p>
+          Central Texas is prone to flash flooding, heavy surface water flow, and groundwater related issues. Our holistic approach to Landscape Development allows our customers to achieve their goals with peace of mind. We are committed to operating with professionalism, and providing excellent customer service. In fact, operating with integrity is a core value of our company. It is our goal that each of our customers are left satisfied and reassured in the solutions we provide.
+        </p>
+      </div>
+      <aside class="space-y-6">
+        <div class="flex items-center gap-4 rounded-xl border border-stone-200 p-5">
+          <Image src={award} alt="" width={64} class="rounded" />
+          <p class="text-[15px]"><strong class="font-display text-lg">2020 Austin Award</strong><br />Drainage Contractors category, from the Austin Award Program. <a href="/blog/austin-award-program-honors-the-achievement/" class="text-leaf-600 underline underline-offset-4">Read more</a></p>
+        </div>
+        <div class="flex items-center gap-4 rounded-xl border border-stone-200 p-5">
+          <a href={site.bbbLink} target="_blank" rel="noopener"><Image src={bbb} alt="BBB Accredited Business" width={96} /></a>
+          <p class="text-[15px]">BBB Accredited Business. <a href={site.bbbLink} target="_blank" rel="noopener" class="text-leaf-600 underline underline-offset-4">See our profile</a></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-stone-100 py-16 sm:py-20">
+    <div class="container-x">
+      <h2 class="font-display text-4xl font-extrabold sm:text-5xl" style="font-stretch:82%">Our people</h2>
+      <ul class="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
+        {
+          people.map((p) => (
+            <li>
+              {p.href ? (
+                <a href={p.href} class="group block">
+                  <Image src={img(p.img)} alt={p.name} class="aspect-square w-full rounded-xl object-cover" />
+                  <span class="mt-3 block font-display text-xl font-extrabold group-hover:text-leaf-600">{p.name}</span>
+                </a>
+              ) : (
+                <>
+                  <Image src={img(p.img)} alt={p.name} class="aspect-square w-full rounded-xl object-cover" />
+                  <span class="mt-3 block font-display text-xl font-extrabold">{p.name}</span>
+                </>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Reviews tags={['general']} />
+  <CtaBand title="Let’s look at your property." />
+</Base>

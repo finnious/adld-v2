@@ -1,0 +1,37 @@
+---
+/** Wrapper shared by all lead forms: endpoint, hidden fields, spam trap, status line. */
+interface Props {
+  id: string;
+  formName: string;
+  thanks: string;
+  /** Where to send the visitor after a real (non-demo) submit */
+  redirect?: string;
+  /** Lead forms fire QuoteStarted / Lead events */
+  lead?: boolean;
+  class?: string;
+}
+const { id, formName, thanks, redirect, lead = true, class: cls } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+
+<form
+  id={id}
+  class:list={['adld-form', cls]}
+  method="post"
+  action={endpoint || undefined}
+  data-endpoint={endpoint}
+  data-thanks={thanks}
+  data-redirect={redirect}
+  data-lead={String(lead)}
+>
+  <input type="hidden" name="form_name" value={formName} />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <slot />
+  <p class="adld-status hidden" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  import { initForms } from '../../scripts/forms';
+  initForms();
+</script>

@@ -1,0 +1,37 @@
+---
+/**
+ * Signature graphic: a soil cross-section (turf, topsoil, clay, limestone) with a drain pipe
+ * carrying water away. Used under the home hero and above the footer.
+ */
+interface Props {
+  labels?: boolean;
+  class?: string;
+}
+const { labels = false, class: cls } = Astro.props;
+---
+
+<div class:list={['relative w-full overflow-hidden', cls]} aria-hidden={labels ? undefined : 'true'}>
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none" class="block h-[90px] w-full sm:h-[130px]" role={labels ? 'img' : undefined} aria-label={labels ? 'Cross-section of an Austin yard: turf, topsoil, expansive clay and limestone, with a drain pipe carrying water away' : undefined}>
+    <path d="M0 0H1440V18C1200 26 980 12 720 20 460 28 240 14 0 22Z" fill="#467130" />
+    <path d="M0 22C240 14 460 28 720 20 980 12 1200 26 1440 18V56C1180 64 940 46 700 56 460 66 220 50 0 60Z" fill="#5b4632" />
+    <path d="M0 60C220 50 460 66 700 56 940 46 1180 64 1440 56V100C1200 108 960 92 720 100 480 108 240 94 0 104Z" fill="#8a6a4a" />
+    <path d="M0 104C240 94 480 108 720 100 960 92 1200 108 1440 100V150H0Z" fill="#cfc8b6" />
+    <g fill="#bdb49d" opacity=".9">
+      <rect x="60" y="118" width="140" height="10" rx="2" /><rect x="260" y="132" width="200" height="9" rx="2" /><rect x="540" y="116" width="160" height="10" rx="2" />
+      <rect x="780" y="134" width="220" height="9" rx="2" /><rect x="1070" y="118" width="150" height="10" rx="2" /><rect x="1280" y="134" width="120" height="9" rx="2" />
+    </g>
+    <path class="strata-pipe" d="M-20 70C300 74 600 82 900 86S1300 92 1460 94" fill="none" stroke="#e8edf0" stroke-width="9" stroke-linecap="round" />
+    <path class="strata-pipe" d="M-20 70C300 74 600 82 900 86S1300 92 1460 94" fill="none" stroke="#2b7ba4" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" />
+  </svg>
+  {
+    labels && (
+      <div class="pointer-events-none absolute inset-0 hidden text-[13px] font-semibold md:block">
+        <span class="absolute top-[3%] left-[3%] text-white">Turf</span>
+        <span class="absolute top-[22%] left-[3%] text-white/90">Topsoil</span>
+        <span class="absolute top-[48%] left-[3%] text-white/90">Expansive clay</span>
+        <span class="absolute top-[78%] left-[3%] text-cedar-800">Limestone</span>
+        <span class="absolute top-[40%] right-[3%] rounded bg-water px-2 py-0.5 text-white">Schedule 40 PVC to a safe discharge point</span>
+      </div>
+    )
+  }
+</div>

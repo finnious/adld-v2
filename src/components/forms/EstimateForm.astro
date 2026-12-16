@@ -1,0 +1,111 @@
+---
+/**
+ * Free-estimate form. Same fields as Formidable form #10 "Contact - Free Estimate - Home"
+ * (used on the home page and as the sidebar form on ~47 service pages):
+ * Full Name, Email Address, Phone Number, Zip Code, Full Address, Ownership Status, Message.
+ * On WordPress a successful submit redirected to /thank-you/ — same here.
+ *
+ * variant "lp" adds a Service dropdown (pre-selected per landing page) and a compact layout.
+ */
+import FormShell from './FormShell.astro';
+import { ownership } from '../../data/site';
+import { serviceOptions } from '../../data/landing-pages';
+
+interface Props {
+  id: string;
+  variant?: 'full' | 'sidebar' | 'lp';
+  /** Text shown above the sidebar form ("CONTACT US FOR A FREE ESTIMATE") */
+  lead?: string | null;
+  service?: string;
+  submitLabel?: string;
+}
+const { id, variant = 'full', lead, service, submitLabel = 'SEND YOUR MESSAGE' } = Astro.props;
+const two = variant === 'sidebar' ? 'grid gap-3' : 'grid gap-3 sm:grid-cols-2';
+const lp = variant === 'lp';
+const sidebar = variant === 'sidebar';
+---
+
+<div class:list={[sidebar && 'bg-white']}>
+  {lead && <p class="mb-3 text-center text-base leading-snug font-bold text-black">{lead}</p>}
+  <FormShell
+    id={id}
+    formName={variant === 'lp' ? 'Landing Page - Free Estimate' : 'Contact - Free Estimate'}
+    thanks="Your responses were successfully submitted. Thank you!"
+    redirect="/thank-you/"
+    class="grid gap-3"
+  >
+    {
+      variant === 'lp' && (
+        <div>
+          <label class="adld-label" for={`${id}-service`}>Service</label>
+          <select class="adld-field" id={`${id}-service`} name="service">
+            {serviceOptions.map((s) => (
+              <option selected={s === service}>{s}</option>
+            ))}
+          </select>
+        </div>
+      )
+    }
+    <div class={two}>
+      <div>
+        <label class="adld-label" for={`${id}-name`}>Full Name</label>
+        <input class="adld-field" id={`${id}-name`} name="full_name" required autocomplete="name" />
+      </div>
+      <div>
+        <label class="adld-label" for={`${id}-phone`}>Phone Number</label>
+        <input class="adld-field" id={`${id}-phone`} name="phone" type="tel" required autocomplete="tel" minlength="10" />
+      </div>
+    </div>
+    <div class={two}>
+      <div>
+        <label class="adld-label" for={`${id}-email`}>Email Address</label>
+        <input class="adld-field" id={`${id}-email`} name="email" type="email" required autocomplete="email" />
+      </div>
+      <div>
+        <label class="adld-label" for={`${id}-zip`}>Zip Code</label>
+        <input class="adld-field" id={`${id}-zip`} name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required autocomplete="postal-code" title="5-digit ZIP code" />
+      </div>
+    </div>
+    {
+      lp ? (
+        <details class="group bg-black/[0.03] px-3 py-2">
+          <summary class="cursor-pointer text-sm font-semibold text-leaf-600">Add address, ownership & details (optional)</summary>
+          <div class="mt-3 grid gap-3">
+    <div>
+              <label class="adld-label" for={`${id}-address`}>Full Address</label>
+              <input class="adld-field" id={`${id}-address`} name="address" autocomplete="street-address" />
+            </div>
+            <div>
+              <label class="adld-label" for={`${id}-ownership`}>Ownership Status</label>
+              <select class="adld-field" id={`${id}-ownership`} name="ownership">
+                {ownership.map((o, i) => <option selected={i === 0}>{o}</option>)}
+              </select>
+            </div>
+            <div>
+              <label class="adld-label" for={`${id}-msg`}>Message</label>
+              <textarea class="adld-field" id={`${id}-msg`} name="message" rows={variant === 'full' ? 4 : 3}></textarea>
+            </div>
+          </div>
+        </details>
+      ) : (
+        <>
+    <div>
+      <label class="adld-label" for={`${id}-address`}>Full Address</label>
+      <input class="adld-field" id={`${id}-address`} name="address" autocomplete="street-address" />
+    </div>
+    <div>
+      <label class="adld-label" for={`${id}-ownership`}>Ownership Status</label>
+      <select class="adld-field" id={`${id}-ownership`} name="ownership">
+        {ownership.map((o, i) => <option selected={i === 0}>{o}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="adld-label" for={`${id}-msg`}>Message</label>
+      <textarea class="adld-field" id={`${id}-msg`} name="message" rows={variant === 'full' ? 4 : 3}></textarea>
+    </div>
+        </>
+      )
+    }
+    <button type="submit" class="btn-flame w-full">{submitLabel}</button>
+  </FormShell>
+</div>

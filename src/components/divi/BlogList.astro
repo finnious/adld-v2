@@ -1,0 +1,51 @@
+---
+/** Divi blog module: newest posts first. */
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+import { posts, fmtDate } from '../../lib/wp';
+interface Props {
+  n?: number;
+  thumbs?: boolean;
+  compact?: boolean;
+}
+const { n = 10, thumbs = true, compact = false } = Astro.props;
+---
+
+{
+  compact ? (
+    <ul class="space-y-2">
+      {posts.slice(0, n).map((p) => (
+        <li>
+          <a href={p.url} class="text-[15px] leading-snug text-[#5b5b5b] hover:text-leaf-500">
+            {p.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div class="divide-y divide-black/10">
+      {posts.map((p) => (
+        <article class="py-8 first:pt-0">
+          {thumbs && p.thumb && (
+            <a href={p.url} class="mb-5 block">
+              <Image src={img(p.thumb)} alt={p.title} widths={[400, 800]} sizes="(min-width: 1024px) 760px, 100vw" class="max-h-[420px] w-full object-cover" />
+            </a>
+          )}
+          <h2 class="text-2xl font-semibold">
+            <a href={p.url} class="hover:text-leaf-500">
+              {p.title}
+            </a>
+          </h2>
+          <p class="mt-1 text-sm text-[#666]">
+            {fmtDate(p.date)}
+            {p.categories.length > 0 && <> | {p.categories.join(', ')}</>}
+          </p>
+          <p class="mt-3 leading-relaxed text-[#666]">{p.summary}</p>
+          <a href={p.url} class="mt-2 inline-block text-sm font-semibold text-link">
+            read more
+          </a>
+        </article>
+      ))}
+    </div>
+  )
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "fullwidth": false,
+  "bg": "",
+  "bgimg": "",
+  "id": "",
+  "cls": "",
+  "rows": [
+   {
+    "cols": [
+     {
+      "type": "4_4",
+      "mods": [
+       {
+        "t": "divider",
+        "show": true
+       }
+      ]
+     }
+    ],
+    "bg": ""
+   },
+   {
+    "cols": [
+     {
+      "type": "1_4",
+      "mods": [
+       {
+        "t": "code",
+        "html": "<div itemscope itemtype=\"https://schema.org/LocalBusiness\">\n\t<div itemprop=\"name\">Austin Drainage + Landscape Development</div>\n\t<div>Email: <span itemprop=\"email\"><a href='mailto:office@atxdrainage.com'>office@atxdrainage.com</a></span></div>\n\t<div>Phone: <span itemprop=\"telephone\">+15124534932</span></div>\n\t<div>Url: <span itemprop=\"url\"><a href='/'>https://austindrainagespecialist.com/</a></span></div>\n\n\t<meta itemprop=\"openingHours\"  style='display: none'  datetime=\"Mo,Tu,We,Th,Fr 08:00-17:00\" />\n\t<div itemtype=\"http://schema.org/PostalAddress\" itemscope=\"\" itemprop=\"address\">\n\t\t<div itemprop=\"streetAddress\">13400 Nutty Brown Rd</div>\n\t\t<div><span itemprop=\"addressLocality\">Austin</span>, <span itemprop=\"addressRegion\">TX</span> <span itemprop=\"postalCode\">78737</span></div>\n\t</div>\n</div>",
+        "cls": ""
+       },
+       {
+        "t": "image",
+        "src": "/wp-content/uploads/2019/06/google-review.png",
+        "alt": "",
+        "title": "google-review",
+        "url": "https://g.page/austin-drainage-landscape/review",
+        "align": ""
+       },
+       {
+        "t": "image",
+        "src": "/wp-content/uploads/2018/05/blue-seal-96-50-austin-drainage-and-landscape-development-90005432.png",
+        "alt": "",
+        "title": "blue-seal-96-50-austin-drainage-and-landscape-development-90005432",
+        "url": "https://www.bbb.org/central-texas/business-reviews/drainage-contractors/austin-drainage-and-landscape-development-in-austin-tx-90005432/#bbbonlineclick",
+        "align": ""
+       }
+      ]
+     },
+     {
+      "type": "1_4",
+      "mods": [
+       {
+        "t": "html",
+        "html": "<h3>Site Menu:</h3>",
+        "cls": "",
+        "id": ""
+       }
+      ]
+     },
+     {
+      "type": "1_4",
+      "mods": [
+       {
+        "t": "html",
+        "html": "<h3>Blog Post:</h3>",
+        "cls": "",
+        "id": ""
+       },
+       {
+        "t": "blog",
+        "n": "5",
+        "cats": "",
+        "fullwidth": "on",
+        "excerpt": "off",
+        "thumb": "off"
+       }
+      ]
+     },
+     {
+      "type": "1_4",
+      "mods": [
+       {
+        "t": "html",
+        "html": "<h4>Austin Drainage + Landscape Development</h4>\n<p style=\"font-size: 18px; font-weight: 600; line-height: 28px;\"><a href=\"https://goo.gl/maps/XFcN3zxd5YH2\" target=\"_blank\" rel=\"noopener noreferrer\">13400 Nutty Brown Road Austin, TX 78737</a></p>\n<p style=\"font-size: 18px; font-weight: 600; line-height: 28px;\">(512) 453-4932</p>\n<p>Hours:<br />Monday:<br />8 AM - 5 PM</p>\n<p>Tuesday:<br />8 AM - 5 PM</p>\n<p>Wednesday:<br />8 AM - 5 PM</p>\n<p>Thursday:<br />8 AM - 5 PM</p>\n<p>Friday:<br />8 AM - 5 PM</p>\n<p>Saturday:<br />closed</p>\n<p>Sunday:<br />closed</p>\n<p style=\"font-size: 18px;\"><b><a href=\"mailto:office@atxdrainage.com\">office@atxdrainage.com</a></b></p>",
+        "cls": "",
+        "id": ""
+       },
+       {
+        "t": "html",
+        "html": "<h3>Follow Us:</h3>",
+        "cls": "",
+        "id": ""
+       },
+       {
+        "t": "social",
+        "links": [
+         "https://www.facebook.com/AustinDrainageLandscape/",
+         "https://twitter.com/Austin_Drainage"
+        ]
+       }
+      ]
+     }
+    ],
+    "bg": ""
+   }
+  ]
+ }
+]

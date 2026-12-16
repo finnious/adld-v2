@@ -1,0 +1,36 @@
+---
+/** Divi fullwidth header ("#inner_header" on inner pages): background photo, dark overlay, uppercase H1. */
+import { getImage } from 'astro:assets';
+import { img } from '../../data/images';
+import { uploadPath } from '../../lib/wp';
+import RichHtml from './RichHtml.astro';
+
+interface Props {
+  title: string;
+  subhead?: string;
+  html?: string;
+  bg?: string;
+  b1?: [string, string];
+  b2?: [string, string];
+}
+const { title, subhead, html, bg, b1, b2 } = Astro.props;
+const p = uploadPath(bg);
+const bgImg = p ? await getImage({ src: img(p), width: 1920, format: 'webp' }) : null;
+---
+
+<section class="relative isolate overflow-hidden bg-[#555] bg-cover bg-center py-14 sm:py-[75px]" style={bgImg ? `background-image:url(${bgImg.src})` : undefined}>
+  <div class="absolute inset-0 -z-10 bg-black/50"></div>
+  <div class="container-x">
+    <h1 class="text-[26px] leading-tight font-bold text-white uppercase sm:text-[40px]">{title}</h1>
+    {subhead && <p class="mt-3 text-lg text-white/90">{subhead}</p>}
+    {html && <RichHtml html={html} class="wp-content mt-4 text-white prose-invert" />}
+    {
+      (b1?.[0] || b2?.[0]) && (
+        <div class="mt-6 flex flex-wrap gap-3">
+          {b1?.[0] && <a href={b1[1]} class="btn-flame">{b1[0]}</a>}
+          {b2?.[0] && <a href={b2[1]} class="btn-ghost">{b2[0]}</a>}
+        </div>
+      )
+    }
+  </div>
+</section>

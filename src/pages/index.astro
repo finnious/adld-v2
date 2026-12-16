@@ -1,0 +1,245 @@
+---
+/** v2 home page. All facts and quotes come from the current site (home page unless noted). */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Strata from '../components/v2/Strata.astro';
+import Reviews from '../components/v2/Reviews.astro';
+import EstimateForm from '../components/forms/EstimateForm.astro';
+import { img } from '../data/images';
+import { byUrl } from '../lib/wp';
+import { trades } from '../data/nav';
+import { site } from '../data/site';
+import team from '../assets/uploads/2018/10/about.jpg';
+
+const page = byUrl.get('/')!;
+
+// "Signs you need…" lists on the drainage, retaining wall and sump pump pages
+const problems = [
+  { q: 'Water stands in the yard for days after rain', a: 'French drains', href: '/drainage/french-drains/' },
+  { q: 'Water pools against the foundation', a: 'Downspout collection', href: '/drainage/downspout-collection/' },
+  { q: 'Rain collects at the garage or front door', a: 'Driveway grate drains', href: '/drainage/drainage-driveway-grate-drain/' },
+  { q: 'A slope is eroding or a wall is failing', a: 'Retaining walls', href: '/other/retaining-walls/' },
+  { q: 'The yard has nowhere lower to drain to', a: 'Sump pumps', href: '/drainage/drainage-sump-pumps/' },
+  { q: 'You want an outdoor space worth using', a: 'Patios and landscape design', href: '/hardscapes/hardscape-patios/' },
+];
+
+// Home page "Our process", word for word
+const process = [
+  { t: 'Free consultation', d: 'Our design experts will work with you to discover exactly what you’re looking for in your outdoor remodel and will measure your current space to ensure every piece is a perfect fit.' },
+  { t: 'Design', d: 'We’ll then thoughtfully craft a personalized design for your approval so you can see exactly how your space will transform.' },
+  { t: 'Installation', d: 'Next, we’ll bring your vision to life through professional installation using premium materials, all backed by our industry-leading warranties.' },
+];
+
+const projects = [
+  { href: '/blog/terraced-planter-beds-result-from-drainage-concerns/', img: '2020/09/Terraced-Planter-Beds-Mt-Bonnel-Landscaping-1.jpg', title: 'Terraced planter beds in Oak Hill', text: 'Called in for drainage; left with a downspout collection system, a drainage swale, area drains and new terraced beds.' },
+  { href: '/blog/pergola-project-downtown-austin/', img: '2020/08/Stained-Pergola-and-Flagstone-Patio-2.jpg', title: 'Pergola and flagstone patio, north of downtown', text: 'Downspout collection and area drains first, then a custom flagstone patio under a new pergola.' },
+  { href: '/blog/central-austin-retaining-wall-project/', img: '2020/01/Retaining-Wall-Client-3.jpg', title: 'Central Austin retaining wall', text: 'A retaining wall built for a home in Central Austin.' },
+  { href: '/blog/hardscape-patios-backyard-sitting-area/', img: '2020/02/Hardscape-Patios-3.jpg', title: 'Backyard sitting-area patio', text: 'A stone patio built as a backyard sitting area.' },
+];
+
+const faq = (page.sections.flatMap((s) => s.rows.flatMap((r) => r.cols.flatMap((c) => c.mods))).find((m) => m.t === 'accordion')?.items ?? []) as { title: string; html: string }[];
+// The FAQ answers mention hours and phone; drop the hours one (shown elsewhere on the page)
+const faqItems = faq.filter((f) => !/operating hours/i.test(f.title));
+---
+
+<Base title={page.seoTitle} description={page.description} estimateHref="#estimate">
+  <!-- Hero -->
+  <section class="bg-cedar-800 text-white">
+    <div class="container-x grid items-center gap-10 pt-12 pb-14 sm:pt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-20">
+      <div>
+        <h1 class="font-display text-[42px] leading-[0.98] font-black text-white sm:text-6xl lg:text-[76px]" style="font-stretch:75%">
+          Austin’s drainage and landscape company, since 1984.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+          Central Texas is prone to flash flooding, heavy surface water flow, and groundwater related issues. We create custom drainage solutions and landscape designs for each customer, without compromising the drainage on your property.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#estimate" class="btn-flame">Get a free estimate</a>
+          <a href={site.phoneHref} class="btn-ghost" data-track="call">Call {site.phoneDisplay}</a>
+        </div>
+      </div>
+      <figure class="relative">
+        <Image src={team} alt="Our team at Austin Drainage + Landscape Development" widths={[510]} class="w-full rounded-xl object-cover shadow-2xl ring-1 ring-white/10" loading="eager" fetchpriority="high" />
+        <figcaption class="mt-3 text-sm text-white/60">The ADLD crew. Drainage, landscape design and install, and rock work.</figcaption>
+      </figure>
+    </div>
+    <Strata labels />
+  </section>
+
+  <!-- Problem chooser -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <h2 class="max-w-2xl font-display text-4xl leading-tight font-extrabold sm:text-5xl" style="font-stretch:82%">What’s going on in your yard?</h2>
+      <ul class="mt-10 grid gap-px overflow-hidden rounded-xl border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          problems.map((p) => (
+            <li class="bg-white">
+              <a href={p.href} class="group flex h-full flex-col justify-between gap-6 p-6 hover:bg-leaf-50">
+                <span class="text-lg leading-snug font-semibold">{p.q}</span>
+                <span class="font-display text-[17px] font-extrabold text-leaf-600 group-hover:underline">{p.a}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- The pipe story (French drain page) -->
+  <section class="bg-stone-100 py-16 sm:py-20">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div>
+        <h2 class="font-display text-4xl leading-[1.02] font-extrabold sm:text-5xl" style="font-stretch:82%">The difference is almost always in the pipe.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink/80">
+          Most drainage contractors in Austin install French drains with corrugated plastic pipe. It’s cheap and fast to install. It’s also the reason most French drain systems need to be replaced within 10 years. We install all French drains with Schedule 40 PVC.
+        </p>
+        <a href="/drainage/french-drains/" class="mt-6 inline-block font-display text-lg font-extrabold text-leaf-600 underline underline-offset-4">How we build French drains</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-stone-300 bg-white p-6">
+          <h3 class="font-display text-xl font-extrabold text-ink/60">Corrugated pipe</h3>
+          <ul class="mt-4 space-y-3 text-[15px] leading-snug text-ink/75">
+            <li>Ridges trap silt and root intrusion, causing backups that flood the system.</li>
+            <li>Compresses under soil pressure, especially in Austin’s expansive clay.</li>
+            <li>Typically needs replacement within 10 years in Austin’s clay soil.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border-2 border-leaf-500 bg-white p-6">
+          <h3 class="font-display text-xl font-extrabold text-leaf-600">Schedule 40 PVC</h3>
+          <ul class="mt-4 space-y-3 text-[15px] leading-snug text-ink/85">
+            <li>Smooth-walled and rigid: doesn’t clog, doesn’t collapse.</li>
+            <li>Handles Austin’s clay soil movement without failure.</li>
+            <li>Should last 30+ years with minimal maintenance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services by trade -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <h2 class="font-display text-4xl font-extrabold sm:text-5xl" style="font-stretch:82%">What we build</h2>
+      <div class="mt-10 divide-y divide-stone-200 border-y border-stone-200">
+        {
+          trades.map((t) => (
+            <div class="grid gap-6 py-8 md:grid-cols-[220px_1fr_1.4fr] md:items-start">
+              <a href={t.href} class="block overflow-hidden rounded-lg">
+                <Image src={img(t.image)} alt="" widths={[440, 800]} sizes="(min-width: 768px) 220px, 100vw" class="aspect-[16/9] w-full object-cover md:aspect-[4/3]" />
+              </a>
+              <div>
+                <h3 class="font-display text-3xl font-extrabold" style="font-stretch:82%">
+                  <a href={t.href} class="hover:text-leaf-600">{t.label}</a>
+                </h3>
+                <p class="mt-2 text-ink/75">{t.intro}</p>
+              </div>
+              <ul class="flex flex-wrap gap-2 md:pt-1">
+                {t.items.filter((i, n, a) => a.findIndex((x) => x.href === i.href) === n).slice(0, 8).map((i) => (
+                  <li>
+                    <a href={i.href} class="inline-block rounded-full border border-stone-300 px-3.5 py-1.5 text-[14.5px] font-semibold hover:border-leaf-500 hover:bg-leaf-50">
+                      {i.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="bg-cedar-800 py-16 text-white sm:py-20">
+    <div class="container-x">
+      <h2 class="font-display text-4xl font-extrabold text-white sm:text-5xl" style="font-stretch:82%">How a project goes</h2>
+      <ol class="mt-12 grid gap-10 md:grid-cols-3">
+        {
+          process.map((p, i) => (
+            <li class="border-t-2 border-leaf-400 pt-5">
+              <span class="font-display text-5xl font-black text-leaf-400" style="font-stretch:75%">{i + 1}</span>
+              <h3 class="mt-2 font-display text-2xl font-extrabold text-white">{p.t}</h3>
+              <p class="mt-3 leading-relaxed text-white/75">{p.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="font-display text-4xl font-extrabold sm:text-5xl" style="font-stretch:82%">Recent projects</h2>
+        <a href="/blog/" class="font-semibold text-leaf-600 underline underline-offset-4">More on the blog</a>
+      </div>
+      <ul class="mt-10 grid gap-8 md:grid-cols-2">
+        {
+          projects.map((p) => (
+            <li>
+              <a href={p.href} class="group block">
+                <Image src={img(p.img)} alt="" widths={[600, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[16/9] w-full rounded-xl object-cover" />
+                <h3 class="mt-4 font-display text-2xl font-extrabold group-hover:text-leaf-600">{p.title}</h3>
+                <p class="mt-1 text-ink/70">{p.text}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Reviews tags={['general', 'drainage']} />
+
+  <!-- FAQ -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 class="font-display text-4xl font-extrabold sm:text-5xl" style="font-stretch:82%">Questions</h2>
+      <div class="divide-y divide-stone-200 border-y border-stone-200">
+        {
+          faqItems.map((f, i) => (
+            <details class="group py-5" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-xl font-extrabold [&::-webkit-details-marker]:hidden">
+                {f.title.replace(' ?', '?')}
+                <span class="text-2xl text-leaf-500 transition group-open:rotate-45">+</span>
+              </summary>
+              <div class="wp-content mt-3" set:html={f.html} />
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Estimate + contact -->
+  <section id="estimate" class="scroll-mt-20 bg-stone-100 py-16 sm:py-20">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <h2 class="font-display text-4xl font-extrabold sm:text-5xl" style="font-stretch:82%">Get a free estimate</h2>
+        <p class="mt-4 text-lg text-ink/75">Tell us what’s going on and where. We’ll set up a consultation and survey of the property.</p>
+        <dl class="mt-8 grid gap-5 text-[16px]">
+          <div>
+            <dt class="font-semibold">Call</dt>
+            <dd><a href={site.phoneHref} class="font-display text-3xl font-extrabold text-cedar-800" data-track="call">{site.phoneDisplay}</a></dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Hours</dt>
+            <dd class="text-ink/75">Monday to Friday, 8 AM to 5 PM. Closed Saturday and Sunday.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Office</dt>
+            <dd class="text-ink/75"><a href={site.mapsLink} target="_blank" rel="noopener" class="underline underline-offset-4">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</a></dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Where we work</dt>
+            <dd class="text-ink/75">Austin, Westlake, Cedar Park, Round Rock, Pflugerville, Kyle and Buda. <a href="/contact/" class="underline underline-offset-4">See ZIP codes</a></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-stone-200 sm:p-8">
+        <EstimateForm id="home-estimate" variant="full" submitLabel="Request my estimate" />
+      </div>
+    </div>
+  </section>
+</Base>

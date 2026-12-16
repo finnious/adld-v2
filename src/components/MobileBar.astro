@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+interface Props {
+  estimateHref?: string;
+}
+const { estimateHref = '/contact/' } = Astro.props;
+---
+
+<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-stone-200 bg-white/95 p-2 backdrop-blur lg:hidden">
+  <a href={site.phoneHref} class="btn-cedar py-3 text-[15px]" data-track="call">Call {site.phoneDisplay}</a>
+  <a href={estimateHref} class="btn-flame py-3 text-[15px]">Get estimate</a>
+</div>

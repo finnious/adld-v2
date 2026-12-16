@@ -1,0 +1,100 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/public-sans/index.css';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/*
+  ADLD v2 design tokens
+  cedar  — deep green for dark sections and type on light
+  leaf   — the logo green
+  stone  — Hill Country limestone (strata, quiet surfaces)
+  water  — drainage blue, used sparingly (pipe line, links in drainage context)
+  flame  — the brand's existing call-to-action orange
+*/
+@theme {
+  --color-cedar-950: #0f1c15;
+  --color-cedar-900: #17271e;
+  --color-cedar-800: #1e3328;
+  --color-cedar-700: #2a4635;
+  --color-leaf-50: #eef4ea;
+  --color-leaf-100: #dbe8d2;
+  --color-leaf-200: #b9d3a8;
+  --color-leaf-400: #6f9a55;
+  --color-leaf-500: #467130;
+  --color-leaf-600: #3a5f28;
+  --color-leaf-700: #2f4d21;
+  --color-leaf-800: #243b1a;
+  --color-leaf-900: #1a2b13;
+  --color-stone-50: #f6f5f1;
+  --color-stone-100: #ecebe5;
+  --color-stone-200: #ddd9cd;
+  --color-stone-300: #cfc8b6;
+  --color-stone-500: #9a917b;
+  --color-clay: #8a6a4a;
+  --color-water: #2b7ba4;
+  --color-flame: #ff540e;
+  --color-flame-600: #e64400;
+  --color-ink: #17201b;
+  --color-mist: #eef0ed;
+  --color-link: #2b7ba4;
+
+  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: 17px; }
+  h1, h2, h3, h4 { @apply font-display text-balance text-ink; font-stretch: 88%; letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-flame); outline-offset: 2px; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-display text-[17px] font-bold transition;
+  font-stretch: 95%;
+}
+@utility btn-flame { @apply btn bg-flame text-white hover:bg-flame-600; }
+@utility btn-leaf { @apply btn bg-leaf-500 text-white hover:bg-leaf-600; }
+@utility btn-cedar { @apply btn bg-cedar-800 text-white hover:bg-cedar-900; }
+@utility btn-line { @apply btn border-2 border-current bg-transparent; }
+@utility btn-ghost { @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-ink; }
+
+/* Copy carried over from WordPress, set for reading */
+.wp-content {
+  @apply prose prose-lg max-w-none;
+  --tw-prose-body: #2c3631;
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-leaf-600);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-bullets: var(--color-leaf-500);
+  --tw-prose-counters: var(--color-leaf-600);
+  line-height: 1.7;
+}
+.wp-content :where(h1, h2, h3, h4) { font-family: var(--font-display); font-stretch: 88%; font-weight: 800; }
+.wp-content :where(h2) { font-size: 1.75em; margin-top: 1.6em; }
+.wp-content :where(h3) { font-size: 1.3em; }
+.wp-content :where(a) { text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.wp-content :where(img) { border-radius: 6px; }
+.wp-content .alignright, .wp-content img[style*='float:right'], .wp-content img[style*='float: right'] { float: right; margin: 0.3em 0 1em 1.5em !important; max-width: 45%; }
+.wp-content .alignleft { float: left; margin: 0.3em 1.5em 1em 0; max-width: 45%; }
+.wp-content .aligncenter { display: block; margin-inline: auto; }
+.wp-content::after { content: ''; display: table; clear: both; }
+@media (max-width: 640px) {
+  .wp-content .alignright, .wp-content .alignleft, .wp-content img[style*='float'] { float: none !important; margin: 1em 0 !important; max-width: 100%; }
+}
+/* Old inline call buttons inside the copy */
+.wp-content a.btn_orange { display: inline-block; background: var(--color-flame); color: #fff !important; padding: 0.7em 1.4em; border-radius: 6px; text-decoration: none; font-weight: 700; }
+.wp-content span.phone_icon { padding-left: 0.4em; }
+.on-dark .wp-content { --tw-prose-body: rgba(255,255,255,.85); --tw-prose-headings: #fff; --tw-prose-links: #fff; --tw-prose-bold: #fff; }
+main iframe { max-width: 100%; }
+
+/* Lead forms */
+.adld-field { @apply w-full rounded-md border border-stone-300 bg-white px-4 py-3 text-[16px] text-ink placeholder:text-ink/45 focus:border-leaf-500 focus:ring-2 focus:ring-leaf-500/25 focus:outline-none; }
+.adld-label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+
+/* The single orchestrated motion: the pipe line drawing itself across the strata band */
+.strata-pipe { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw-pipe 2.4s ease-out 0.3s forwards; }
+@keyframes draw-pipe { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .strata-pipe { animation: none; stroke-dashoffset: 0; } }

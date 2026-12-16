@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import bbb from '../assets/uploads/2018/05/blue-seal-96-50-austin-drainage-and-landscape-development-90005432.png';
+import award from '../assets/uploads/2020/01/image1579751122102.jpg';
+import { site } from '../data/site';
+import { trades } from '../data/nav';
+import { posts } from '../lib/wp';
+import Strata from './v2/Strata.astro';
+
+interface Props {
+  landing?: boolean;
+}
+const { landing = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto bg-cedar-900 text-white/80">
+  <Strata />
+  {
+    landing ? (
+      <div class="container-x py-10 text-sm">
+        <p class="font-display text-lg font-extrabold text-white">{site.name}</p>
+        <p class="mt-1">
+          {site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}. Monday to Friday, 8 AM to 5 PM.
+        </p>
+        <p class="mt-3">
+          <a href="/privacy-policy/" class="underline underline-offset-4">Privacy policy</a>
+        </p>
+      </div>
+    ) : (
+      <div class="container-x py-14">
+        <div class="grid gap-10 lg:grid-cols-[1.2fr_2fr]">
+          <div>
+            <p class="font-display text-3xl leading-tight font-extrabold text-white" style="font-stretch:80%">
+              Austin Drainage
+              <br />+ Landscape Development
+            </p>
+            <p class="mt-4 max-w-sm text-[15px] leading-relaxed">Founded in 1984. Custom drainage solutions and landscape designs for Austin homes and businesses.</p>
+            <dl class="mt-6 grid gap-3 text-[15px]">
+              <div>
+                <dt class="sr-only">Phone</dt>
+                <dd><a href={site.phoneHref} class="font-display text-2xl font-extrabold text-white hover:text-leaf-200" data-track="call">{site.phoneDisplay}</a></dd>
+              </div>
+              <div>
+                <dt class="sr-only">Email</dt>
+                <dd><a href={`mailto:${site.email}`} class="hover:text-white">{site.email}</a></dd>
+              </div>
+              <div>
+                <dt class="sr-only">Address</dt>
+                <dd><a href={site.mapsLink} target="_blank" rel="noopener" class="hover:text-white">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</a></dd>
+              </div>
+              <div>
+                <dt class="sr-only">Hours</dt>
+                <dd>Monday to Friday, 8 AM to 5 PM</dd>
+              </div>
+            </dl>
+            <div class="mt-6 flex items-center gap-4">
+              <a href={site.bbbLink} target="_blank" rel="noopener" class="rounded bg-white p-1"><Image src={bbb} alt="BBB Accredited Business" width={96} /></a>
+              <Image src={award} alt="2020 Austin Award, Drainage Contractors" width={44} class="rounded" />
+              <a href={site.googleReviewLink} target="_blank" rel="noopener" class="text-sm font-semibold text-white underline underline-offset-4">Review us on Google</a>
+            </div>
+          </div>
+          <div class="grid gap-8 sm:grid-cols-3">
+            {trades.slice(0, 2).concat(trades.slice(3, 4)).map((t) => (
+              <div>
+                <h2 class="font-display text-lg font-extrabold text-white"><a href={t.href}>{t.label}</a></h2>
+                <ul class="mt-3 space-y-1.5 text-[14.5px]">
+                  {t.items.slice(0, 7).map((i) => <li><a href={i.href} class="hover:text-white">{i.label}</a></li>)}
+                </ul>
+              </div>
+            ))}
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-white"><a href={trades[2].href}>Hardscapes</a></h2>
+              <ul class="mt-3 space-y-1.5 text-[14.5px]">
+                {trades[2].items.map((i) => <li><a href={i.href} class="hover:text-white">{i.label}</a></li>)}
+                <li><a href="/turf/" class="hover:text-white">Artificial turf</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-white">Company</h2>
+              <ul class="mt-3 space-y-1.5 text-[14.5px]">
+                <li><a href="/about-us/" class="hover:text-white">About us</a></li>
+                <li><a href="/testimonials/" class="hover:text-white">Reviews</a></li>
+                <li><a href="/careers/" class="hover:text-white">Careers</a></li>
+                <li><a href="/contact/" class="hover:text-white">Contact</a></li>
+                <li><a href="/contact/feedback/" class="hover:text-white">Leave feedback</a></li>
+                <li><a href="/privacy-policy/" class="hover:text-white">Privacy policy</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-extrabold text-white"><a href="/blog/">From the blog</a></h2>
+              <ul class="mt-3 space-y-2 text-[14.5px] leading-snug">
+                {posts.slice(0, 4).map((p) => <li><a href={p.url} class="hover:text-white">{p.title}</a></li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-white/55">
+          <p>© {year} {site.name}</p>
+          <div class="flex gap-5">
+            <a href={site.social.facebook} target="_blank" rel="noopener" class="hover:text-white">Facebook</a>
+            <a href={site.social.twitter} target="_blank" rel="noopener" class="hover:text-white">X / Twitter</a>
+          </div>
+        </div>
+      </div>
+    )
+  }
+</footer>

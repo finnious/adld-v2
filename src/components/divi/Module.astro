@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../../data/images';
+import { uploadPath, colClass, type Mod } from '../../lib/wp';
+import RichHtml from './RichHtml.astro';
+import Hero from './Hero.astro';
+import BlogList from './BlogList.astro';
+import EstimateForm from '../forms/EstimateForm.astro';
+import ContactForm from '../forms/ContactForm.astro';
+import FeedbackForm from '../forms/FeedbackForm.astro';
+import Module from './Module.astro';
+
+interface Props {
+  m: Mod;
+  /** unique prefix for form ids */
+  key: string;
+  /** column type, so sidebar forms get the compact layout */
+  col?: string;
+}
+const { m, key, col = '4_4' } = Astro.props;
+const narrow = ['1_4', '1_3', '1_5', '2_5'].includes(col);
+const p = 'src' in m ? uploadPath(m.src) : null;
+---
+
+{m.t === 'html' && <RichHtml html={m.html} class:list={['wp-content mb-6 last:mb-0', m.cls]} id={m.id} />}
+{m.t === 'code' && <RichHtml html={m.html} class:list={['mb-6 last:mb-0', m.cls]} />}
+{m.t === 'jsonld' && <Fragment set:html={m.html} />}
+{m.t === 'hero' && <Hero title={m.title} subhead={m.subhead} html={m.html} bg={m.bg} b1={m.b1} b2={m.b2} />}
+{
+  m.t === 'image' && p && (
+    <figure class:list={['mb-6 last:mb-0', m.align === 'center' && 'text-center', m.align === 'right' && 'text-right']}>
+      {m.url ? (
+        <a href={m.url} target={m.url.startsWith('http') ? '_blank' : undefined} rel={m.url.startsWith('http') ? 'noopener' : undefined}>
+          <Image src={img(p)} alt={m.alt || m.title || ''} widths={[400, 800, 1200]} sizes="(min-width: 1080px) 1080px, 100vw" class="inline-block h-auto max-w-full rounded-lg" />
+        </a>
+      ) : (
+        <Image src={img(p)} alt={m.alt || m.title || ''} widths={[400, 800, 1200]} sizes="(min-width: 1080px) 1080px, 100vw" class="inline-block h-auto max-w-full rounded-lg" />
+      )}
+    </figure>
+  )
+}
+{
+  m.t === 'button' && m.text && (
+    <p class:list={['mb-6', m.align === 'center' && 'text-center', m.align === 'right' && 'text-right']}>
+      <a href={m.url} class="btn-leaf">
+        {m.text}
+      </a>
+    </p>
+  )
+}
+{
+  m.t === 'blurb' && (
+    <div class="mb-6 text-center text-white last:mb-0">
+      {uploadPath(m.image) && <Image src={img(uploadPath(m.image)!)} alt={m.alt || m.title} widths={[200, 400]} sizes="200px" class="mx-auto mb-4 h-auto max-w-[120px]" />}
+      <h4 class="mb-2 text-lg font-bold text-inherit">{m.url ? <a href={m.url}>{m.title}</a> : m.title}</h4>
+      <RichHtml html={m.html} class="text-[15px] leading-relaxed" />
+    </div>
+  )
+}
+{
+  m.t === 'testimonial' && (
+    <figure class="mb-6 border-l-4 border-leaf-500 bg-stone-50 p-6 last:mb-0">
+      <RichHtml html={m.html} class="wp-content italic" />
+      {(m.author || m.job || m.company) && (
+        <figcaption class="mt-4 text-sm">
+          {m.author && <strong class="block text-ink">{m.author}</strong>}
+          {[m.job, m.company].filter(Boolean).join(', ')}
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+{
+  m.t === 'accordion' && (
+    <div class="mb-8 divide-y divide-stone-200 border-y border-stone-200 last:mb-0">
+      {m.items.map((it: { title: string; html: string }, i: number) => (
+        <details class="group" open={i === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-extrabold text-ink [&::-webkit-details-marker]:hidden">
+            {it.title}
+            <span class="text-xl text-leaf-500 transition group-open:rotate-45">+</span>
+          </summary>
+          <RichHtml html={it.html} class="wp-content pb-5" />
+        </details>
+      ))}
+    </div>
+  )
+}
+{m.t === 'divider' && m.show && <hr class="my-6 border-black/10" />}
+{m.t === 'blog' && <BlogList n={Number(m.n) || 10} thumbs={m.thumb !== 'off'} />}
+{
+  m.t === 'gallery' && (
+    <div class="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      {m.files.map((f: { file: string; alt: string }) => (
+        <Image src={img(f.file)} alt={f.alt || ''} widths={[300, 600]} sizes="(min-width: 1024px) 25vw, 50vw" class="aspect-square w-full object-cover" />
+      ))}
+    </div>
+  )
+}
+{
+  m.t === 'video' && m.src && (
+    <div class="mb-6 aspect-video">
+      <iframe class="size-full" src={m.src.replace('watch?v=', 'embed/')} title="Video" loading="lazy" allowfullscreen />
+    </div>
+  )
+}
+{
+  m.t === 'social' && (
+    <ul class="mb-6 flex gap-3">
+      {m.links.map((l: string) => (
+        <li>
+          <a href={l} target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full bg-[#3b5998] text-white" aria-label="Facebook">
+            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-4 0-5 3-5 5v2H6v4h3v11h5V12h3.5l.5-4z" /></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+{
+  m.t === 'form' && (
+    <div class="mb-6 last:mb-0">
+      {m.form === 'contact' && <ContactForm />}
+      {m.form === 'feedback' && <FeedbackForm />}
+      {m.form === 'estimate' && <EstimateForm id={`estimate-${key}`} variant={narrow ? 'sidebar' : 'full'} lead={m.lead} />}
+    </div>
+  )
+}
+{
+  m.t === 'row' && (
+    <div class="mb-6 flex flex-col gap-6 last:mb-0 lg:flex-row">
+      {m.cols.map((c: { type: string; mods: Mod[] }, i: number) => (
+        <div class:list={['min-w-0 lg:grow-0', colClass(c.type)]}>
+          {c.mods.map((mm, j) => (
+            <Module m={mm} key={`${key}-${i}-${j}`} col={c.type} />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}

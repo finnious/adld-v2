@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers static-assets deploy. "name" MUST equal the Cloudflare project name.
+  // Cloudflare dashboard → Workers & Pages → Create → Continue with GitHub → finnious/adld-v2
+  // (build command: npm run build, deploy command: npx wrangler deploy).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "adld-v2",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

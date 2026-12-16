@@ -1,0 +1,17 @@
+---
+import EstimateForm from '../forms/EstimateForm.astro';
+import { site } from '../../data/site';
+interface Props {
+  id: string;
+  lead?: string;
+}
+const { id, lead = 'Get a free estimate' } = Astro.props;
+---
+
+<div id="estimate" class="scroll-mt-24 rounded-xl border border-stone-200 bg-stone-50 p-5 sm:p-6">
+  <h2 class="font-display text-2xl font-extrabold">{lead}</h2>
+  <p class="mt-1 mb-4 text-[15px] text-ink/70">
+    Or call <a href={site.phoneHref} class="font-semibold text-leaf-600" data-track="call">{site.phoneDisplay}</a>, Monday to Friday, 8 to 5.
+  </p>
+  <EstimateForm id={id} variant="sidebar" submitLabel="Request my estimate" />
+</div>

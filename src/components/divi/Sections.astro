@@ -1,0 +1,57 @@
+---
+/** Renders a WordPress page's Divi sections → rows → columns → modules. */
+import { getImage } from 'astro:assets';
+import { img } from '../../data/images';
+import { uploadPath, colClass, type Section } from '../../lib/wp';
+import Module from './Module.astro';
+
+interface Props {
+  sections: Section[];
+  prefix?: string;
+}
+const { sections, prefix = 's' } = Astro.props;
+const bgs = await Promise.all(
+  sections.map(async (s) => {
+    const p = uploadPath(s.bgimg);
+    return p ? (await getImage({ src: img(p), width: 1920, format: 'webp' })).src : null;
+  }),
+);
+// Divi colors that are just white/transparent are ignored; light-on-dark text for colored sections.
+const dark = (c?: string) => !!c && /^rgba?\((?!255,\s?255,\s?255)/.test(c) && !/,\s?0\)$/.test(c);
+---
+
+{
+  sections.map((s, si) =>
+    s.fullwidth ? (
+      <div>
+        {s.rows.map((r, ri) => r.cols.map((c) => c.mods.map((m, mi) => <Module m={m} key={`${prefix}${si}-${ri}-${mi}`} />)))}
+      </div>
+    ) : (
+      <section
+        id={s.id || undefined}
+        class:list={[
+          'relative bg-cover bg-center',
+          bgs[si] ? 'on-dark py-16 text-white sm:py-24' : 'py-10 sm:py-14',
+          dark(s.bg) && !bgs[si] && 'on-dark text-white',
+          s.cls,
+        ]}
+        style={[bgs[si] && `background-image:url(${bgs[si]})`, s.bg && !bgs[si] && `background-color:${s.bg}`].filter(Boolean).join(';') || undefined}
+      >
+        {bgs[si] && <div class="absolute inset-0" style={`background:${s.bg || 'rgba(0,0,0,0.35)'}`} />}
+        <div class="container-x relative">
+          {s.rows.map((r, ri) => (
+            <div class="mb-8 flex flex-col gap-8 last:mb-0 lg:flex-row lg:gap-x-[3rem]" style={r.bg ? `background-color:${r.bg}` : undefined}>
+              {r.cols.map((c, ci) => (
+                <div class:list={['min-w-0 lg:grow-0', colClass(c.type)]}>
+                  {c.mods.map((m, mi) => (
+                    <Module m={m} key={`${prefix}${si}-${ri}-${ci}-${mi}`} col={c.type} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+    ),
+  )
+}

@@ -1,0 +1,38 @@
+---
+/** /contact/feedback/ — Formidable form #13 "Client Feedback Form". Not a lead form (no conversion events). */
+import FormShell from './FormShell.astro';
+const id = 'feedback-form';
+---
+
+<FormShell id={id} formName="Client Feedback Form" lead={false} thanks="Your responses were successfully submitted. Thank you! We will be in contact with you soon!" class="grid gap-4">
+  <h3 class="text-xl font-semibold">Austin Drainage and Landscape Development Client Feedback Form</h3>
+  <div>
+    <label class="adld-label" for={`${id}-name`}>Name:</label>
+    <input class="adld-field" id={`${id}-name`} name="full_name" autocomplete="name" />
+  </div>
+  <div>
+    <label class="adld-label" for={`${id}-address`}>Address of Property:</label>
+    <textarea class="adld-field" id={`${id}-address`} name="address" rows="2"></textarea>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label class="adld-label" for={`${id}-phone`}>Phone Number:</label>
+      <input class="adld-field" id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" />
+    </div>
+    <div>
+      <label class="adld-label" for={`${id}-email`}>Email Address:</label>
+      <input class="adld-field" id={`${id}-email`} name="email" type="email" autocomplete="email" />
+    </div>
+  </div>
+  <div>
+    <label class="adld-label" for={`${id}-type`}>Feedback Type</label>
+    <select class="adld-field" id={`${id}-type`} name="feedback_type">
+      {['Comment', 'Suggestion', 'Question', 'Other'].map((o) => <option>{o}</option>)}
+    </select>
+  </div>
+  <div>
+    <label class="adld-label" for={`${id}-msg`}>Please share your feedback:</label>
+    <textarea class="adld-field" id={`${id}-msg`} name="message" rows="5" required></textarea>
+  </div>
+  <div><button type="submit" class="btn-flame">Submit Feedback &gt;&gt;</button></div>
+</FormShell>

@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { site } from '../data/site';
+import logo from '../assets/uploads/2020/03/ADLD-logo.png';
+
+interface Props {
+  /** Full <title>, copied from Yoast */
+  title: string;
+  description?: string;
+  /** Yoast "noindex" pages, thank-you page, ad landing pages */
+  noindex?: boolean;
+  /** Paid-traffic landing pages: logo + phone header, no navigation, minimal footer */
+  landing?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  /** Where the sticky mobile "Get estimate" button goes */
+  estimateHref?: string;
+}
+const { title, description, noindex = false, landing = false, ogImage, ogType = 'website', estimateHref = '/contact/' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+// Every page is noindex until PUBLIC_SITE_LIVE=true (keeps the workers.dev demo out of Google).
+const live = import.meta.env.PUBLIC_SITE_LIVE === 'true';
+const blockIndex = noindex || landing || !live;
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': site.url + '/#organization',
+  name: site.name,
+  alternateName: site.shortName,
+  description: site.tagline,
+  url: site.url + '/',
+  logo: site.url + logo.src,
+  telephone: '+1-512-453-4932',
+  email: site.email,
+  foundingDate: String(site.founded),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postal,
+    addressCountry: 'US',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 30.1848338, longitude: -97.97235 },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '17:00',
+    },
+  ],
+  // Cities named on the current site (two slightly different lists, merged; see owner questions)
+  areaServed: ['Austin', 'Westlake', 'West Lake Hills', 'Cedar Park', 'Round Rock', 'Pflugerville', 'Kyle', 'Buda', 'Georgetown'].map(
+    (name) => ({ '@type': 'City', name }),
+  ),
+  sameAs: Object.values(site.social),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google Tag Manager (from Divi Theme Options → Integration) -->
+    <script is:inline define:vars={{ gtmId: site.gtmId }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', gtmId);
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta name="google-site-verification" content={site.googleSiteVerification} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {blockIndex && <meta name="robots" content={live ? 'noindex, follow' : 'noindex, nofollow'} />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#1e3328" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, site.url).toString()} />}
+    <meta property="article:publisher" content={site.social.facebook} />
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+
+    {
+      site.metaPixelId && (
+        <script is:inline define:vars={{ pixelId: site.metaPixelId }}>
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', pixelId);
+          fbq('track', 'PageView');
+        </script>
+      )
+    }
+
+    <!-- Keep ad click IDs + UTM tags for the visit so every lead records where it came from -->
+    <script is:inline>
+      try {
+        var p = new URLSearchParams(location.search);
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'];
+        var stored = JSON.parse(sessionStorage.getItem('adld_attr') || '{}');
+        keys.forEach(function (k) {
+          if (p.get(k)) stored[k] = p.get(k);
+        });
+        if (!stored.landing_page) stored.landing_page = location.pathname + location.search;
+        if (!stored.referrer && document.referrer && document.referrer.indexOf(location.host) === -1) stored.referrer = document.referrer;
+        sessionStorage.setItem('adld_attr', JSON.stringify(stored));
+      } catch (e) {}
+      // One helper for conversion events: GTM dataLayer always, Meta pixel when one is configured.
+      window.adldTrack = function (name, custom) {
+        try {
+          (window.dataLayer = window.dataLayer || []).push({ event: 'adld_' + name.toLowerCase() });
+          if (window.fbq) window.fbq(custom ? 'trackCustom' : 'track', name);
+        } catch (e) {}
+      };
+    </script>
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col pb-16 lg:pb-0">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`} height="0" width="0" style="display:none;visibility:hidden"
+      ></iframe></noscript
+    >
+    <!-- End Google Tag Manager (noscript) -->
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+    <Header landing={landing} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer landing={landing} />
+    <slot name="after" />
+    {!landing && <MobileBar estimateHref={estimateHref} />}
+    <script>
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest('a[href^="tel:"]');
+        if (a) (window as any).adldTrack?.('Contact');
+      });
+    </script>
+  </body>
+</html>
