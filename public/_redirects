@@ -1,6 +1,11 @@
 # Carried over from the WordPress Redirection plugin (431 rules; chains resolved to the final URL).
 # Rules whose source is now a real page were dropped; query-string rules are listed in the README.
 /home-f/ / 301
+/irrigation /landscape-contractor/ 301
+/irrigation/ /landscape-contractor/ 301
+/irrigation/irrigation-design/ /landscape-contractor/ 301
+/irrigation/irrigation-installation/ /landscape-contractor/ 301
+/irrigation/irrigation-repair/ /landscape-contractor/ 301
 /home-f / 301
 /feed/ / 301
 /comments/feed/ / 301
@@ -64,10 +69,10 @@
 /beta/hardscapes/hardscape-stained-concrete/ /hardscapes/hardscape-stained-concrete/ 301
 /beta/index/feed / 301
 /beta/index/feed/ / 301
-/beta/irrigation/irrigation-design /irrigation/irrigation-design/ 301
-/beta/irrigation/irrigation-design/ /irrigation/irrigation-design/ 301
-/beta/irrigation/irrigation-installation /irrigation/irrigation-installation/ 301
-/beta/irrigation/irrigation-installation/ /irrigation/irrigation-installation/ 301
+/beta/irrigation/irrigation-design /landscape-contractor/ 301
+/beta/irrigation/irrigation-design/ /landscape-contractor/ 301
+/beta/irrigation/irrigation-installation /landscape-contractor/ 301
+/beta/irrigation/irrigation-installation/ /landscape-contractor/ 301
 /beta/landscaping/landscape-decks /landscaping/landscape-decks/ 301
 /beta/landscaping/landscape-decks/ /landscaping/landscape-decks/ 301
 /beta/landscaping/landscape-decorative-and-architectural-welding /landscaping/landscape-decorative-and-architectural-welding/ 301
@@ -127,7 +132,7 @@
 /wp-admin/wp-content/themes/austin-drainage/images/bbb.png / 301
 /wp-admin/wp-content/themes/austin-drainage/images/drainage_services_pic.png /drainage/drainage-installation/ 301
 /wp-admin/wp-content/themes/austin-drainage/images/hardscapes_pic.png / 301
-/wp-admin/wp-content/themes/austin-drainage/images/irrigation_pic.png /irrigation/irrigation-design/ 301
+/wp-admin/wp-content/themes/austin-drainage/images/irrigation_pic.png /landscape-contractor/ 301
 /wp-admin/wp-content/themes/austin-drainage/images/landscaping_pic.png /landscaping/landscape-design/ 301
 /wp-admin/wp-content/themes/austin-drainage/images/retaining_walls_pic.png /other/retaining-walls/ 301
 /wp-admin/wp-content/themes/austin-drainage/images/testimonial_symbol.png /testimonials/ 301
