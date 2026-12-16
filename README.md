@@ -1,6 +1,6 @@
 # austindrainagespecialist.com — v2 redesign (demo)
 
-Redesigned version of the faithful rebuild in `finnious/adld-v2`, like `cts-dream` is to `cts-demo`. Same URLs, redirects, tracking, forms, landing pages and honesty rule; new design system and layouts.
+Redesigned version of the faithful rebuild in `finnious/adld-v1`, like `cts-dream` is to `cts-demo`. Same URLs, redirects, tracking, forms, landing pages and honesty rule; new design system and layouts.
 
 ## v2 design
 
